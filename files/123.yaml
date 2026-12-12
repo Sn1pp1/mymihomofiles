@@ -724,42 +724,48 @@ dns:
 
   default-nameserver:
     - https://9.9.9.9/dns-query
-    - https://94.140.14.14/dns-query
+    - https://8.8.8.8/dns-query
     - https://77.88.8.8/dns-query
 
   proxy-server-nameserver:
     - https://9.9.9.9/dns-query#♻️ БезVPN
-    - https://94.140.14.14/dns-query#♻️ БезVPN
+    - https://8.8.8.8/dns-query#♻️ БезVPN
+    - https://dns.comss.one/dns-query#♻️ БезVPN
+    - https://router.comss.one/dns-query#♻️ БезVPN
     - https://77.88.8.8/dns-query#♻️ БезVPN
 
   direct-nameserver-follow-policy: true
 
   direct-nameserver:
     - https://9.9.9.9/dns-query#♻️ БезVPN
-    - https://94.140.14.14/dns-query#♻️ БезVPN
+    - https://8.8.8.8/dns-query#♻️ БезVPN
+    - https://dns.comss.one/dns-query#♻️ БезVPN
+    - https://router.comss.one/dns-query#♻️ БезVPN
     - https://77.88.8.8/dns-query#♻️ БезVPN
 
   nameserver:
-    - https://9.9.9.9/dns-query#🌍 Остальные сайты
-    - https://94.140.14.14/dns-query#🌍 Остальные сайты
-    - https://77.88.8.8/dns-query#🌍 Остальные сайты
+    - https://9.9.9.9/dns-query#🌍 Global
+    - https://8.8.8.8/dns-query#🌍 Global
+    - https://dns.comss.one/dns-query#🌍 Global
+    - https://router.comss.one/dns-query#🌍 Global
+    - https://77.88.8.8/dns-query#🌍 Global
 
   nameserver-policy:
     "rule-set:private":
       - system
 
     "rule-set:ru-list":
-      - https://77.88.8.8/dns-query#⚪🔵🔴 RU сайты
-      - https://77.88.8.1/dns-query#⚪🔵🔴 RU сайты
+      - https://dns.comss.one/dns-query#⚪️🔵🔴 РФ
+      - https://router.comss.one/dns-query#⚪️🔵🔴 РФ
+      - https://77.88.8.8/dns-query#⚪️🔵🔴 РФ
+      - https://77.88.8.1/dns-query#⚪️🔵🔴 РФ
       - system
-
-    "rule-set:youtube":
-      - https://9.9.9.9/dns-query#📺 YouTube
-      - https://94.140.14.14/dns-query#📺 YouTube
 
     "rule-set:ru-blocklist":
       - https://9.9.9.9/dns-query#🔒 VPN
-      - https://94.140.14.14/dns-query#🔒 VPN
+      - https://8.8.8.8/dns-query#🔒 VPN
+      - https://dns.comss.one/dns-query#🔒 VPN
+      - https://router.comss.one/dns-query#🔒 VPN
 
 proxies:
   - name: ♻️ БезVPN
@@ -779,15 +785,15 @@ proxy-groups:
     proxies:
       - 🔒 VPN
 
-  - name: 🌍 Остальные сайты
+  - name: 🌍 Global
     icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Global.png
+    type: select
     remnawave:
       include-proxies: false
-    type: select
     proxies:
-      - ♻️ БезVPN
-      - 🔒 VPN
-
+      - 🌀 Заблокированное
+      - 👻 Все кроме РФ
+  
   - name: 🎲 Автовыбор
     type: fallback
     remnawave:
@@ -798,8 +804,23 @@ proxy-groups:
     hidden: true
     lazy: true
 
-  - name: ⚪🔵🔴 RU сайты
-    icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Russia.png
+  - name: 🌀 Заблокированное
+    type: select
+    hidden: true
+    remnawave:
+      include-proxies: false
+    proxies:
+      - ♻️ БезVPN
+  
+  - name: 👻 Все кроме РФ
+    type: select
+    hidden: true
+    remnawave:
+      include-proxies: false
+    proxies:
+      - 🔒 VPN
+
+  - name: ⚪️🔵🔴 РФ
     type: select
     hidden: true
     remnawave:
@@ -922,6 +943,6 @@ rules:
   - RULE-SET,youtube,📺 YouTube
   - RULE-SET,ru-blocklist,🔒 VPN
   - RULE-SET,ru-blocklist-ip,🔒 VPN,no-resolve
-  - RULE-SET,ru-list,⚪🔵🔴 RU сайты
-  - RULE-SET,ru-list-ip,⚪🔵🔴 RU сайты,no-resolve
-  - MATCH,🌍 Остальные сайты
+  - RULE-SET,ru-list,⚪️🔵🔴 РФ
+  - RULE-SET,ru-list-ip,⚪️🔵🔴 РФ,no-resolve
+  - MATCH,🌍 Global
