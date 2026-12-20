@@ -1,4 +1,3 @@
-
 payload:
   # Windows
   - PROCESS-NAME,uTorrent.exe
@@ -111,3 +110,41 @@ payload:
   - PROCESS-NAME,com.aelitis.azureus
   - PROCESS-NAME,com.rqbit
   - PROCESS-NAME,com.aria2
+
+    # Universal process detection
+  - PROCESS-NAME-REGEX,(?i).*(torrent).*
+  - PROCESS-NAME-REGEX,(?i).*(transmission).*
+  - PROCESS-NAME-REGEX,(?i).*(deluge).*
+  - PROCESS-NAME-REGEX,(?i).*(aria2).*
+  - PROCESS-NAME-REGEX,(?i).*(tixati).*
+  - PROCESS-NAME-REGEX,(?i).*(vuze|azureus).*
+  - PROCESS-NAME-REGEX,(?i).*(bitcomet).*
+  - PROCESS-NAME-REGEX,(?i).*(frostwire).*
+  - PROCESS-NAME-REGEX,(?i).*(tribler).*
+  - PROCESS-NAME-REGEX,(?i).*(libtorrent).*
+  - PROCESS-NAME-REGEX,(?i).*(webtorrent).*
+  - PROCESS-NAME-REGEX,(?i).*(bitlord).*
+  - PROCESS-NAME-REGEX,(?i).*(bitspirit).*
+  - PROCESS-NAME-REGEX,(?i).*(folx).*
+  - PROCESS-NAME-REGEX,(?i).*(ktorrent).*
+  - PROCESS-NAME-REGEX,(?i).*(rtorrent).*
+  - PROCESS-NAME-REGEX,(?i).*(qbit).*
+  - PROCESS-NAME-REGEX,(?i).*(torrserver).*
+  - PROCESS-NAME-REGEX,(?i).*(mediaget).*
+  - PROCESS-NAME-REGEX,(?i).*(biglybt).*
+  - PROCESS-NAME-REGEX,(?i).*(elementum).*
+  - PROCESS-NAME-REGEX,(?i).*(torrest).*
+  - PROCESS-NAME-REGEX,(?i).*(rqbit).*
+  - PROCESS-NAME-REGEX,(?i).*(picatorrent).*
+  - PROCESS-NAME-REGEX,(?i).*(torrdroid).*
+  - PROCESS-NAME-REGEX,(?i).*(flud).*
+  - PROCESS-NAME-REGEX,(?i).*(libretorrent).*
+  - PROCESS-NAME-REGEX,(?i).*(f?dm).*
+  - PROCESS-NAME-REGEX,(?i).*(utorrent).*
+  - PROCESS-NAME-REGEX,(?i).*(bittorrent).*
+  - PROCESS-NAME-REGEX,(?i).*(bitspirit).*
+  - PROCESS-NAME-REGEX,(?i).*(bitlord).*
+  - PROCESS-NAME-REGEX,(?i).*(zona).*
+  - PROCESS-NAME-REGEX,(?i).*(halite).*
+  - PROCESS-NAME-REGEX,(?i).*(torch).*
+  - PROCESS-NAME-REGEX,(?i).*(rain).*
