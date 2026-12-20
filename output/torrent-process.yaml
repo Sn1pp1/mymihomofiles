@@ -146,5 +146,3 @@ payload:
   - PROCESS-NAME-REGEX,(?i).*(bitlord).*
   - PROCESS-NAME-REGEX,(?i).*(zona).*
   - PROCESS-NAME-REGEX,(?i).*(halite).*
-  - PROCESS-NAME-REGEX,(?i).*(torch).*
-  - PROCESS-NAME-REGEX,(?i).*(rain).*
