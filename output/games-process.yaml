@@ -216,3 +216,18 @@ payload:
   - PROCESS-NAME-REGEX,(?i).*EscapeFromTarkov.*
   - PROCESS-NAME-REGEX,(?i).*TslGame.*
   - PROCESS-NAME-REGEX,(?i).*Win64-Shipping.*
+  - PROCESS-NAME-REGEX,(?i).*eadesktop.*
+  - PROCESS-NAME-REGEX,(?i).*eabackgroundservice.*
+  - PROCESS-NAME-REGEX,(?i).*eafc.*
+  - PROCESS-NAME-REGEX,(?i).*fc2[0-9].*
+  - PROCESS-NAME-REGEX,(?i).*fifa2[0-9].*
+  - PROCESS-NAME-REGEX,(?i).*mobilelegends.*
+  - PROCESS-NAME-REGEX,(?i).*mobile\.legends.*
+  - PROCESS-NAME-REGEX,(?i).*moonton.*
+  - PROCESS-NAME-REGEX,(?i).*youngjoygame.*
+  - PROCESS-NAME-REGEX,(?i).*steam.*
+  - PROCESS-NAME-REGEX,(?i).*epicgames.*
+  - PROCESS-NAME-REGEX,(?i).*battlenet.*
+  - PROCESS-NAME-REGEX,(?i).*riot.*
+  - PROCESS-NAME-REGEX,(?i).*valorant.*
+  - PROCESS-NAME-REGEX,(?i).*leagueoflegends.*
