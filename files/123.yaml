@@ -725,13 +725,13 @@ dns:
   default-nameserver:
     - https://9.9.9.9/dns-query
     - https://8.8.8.8/dns-query
+    - https://94.140.14.14/dns-query
     - https://77.88.8.8/dns-query
 
   proxy-server-nameserver:
     - https://9.9.9.9/dns-query#♻️ БезVPN
     - https://8.8.8.8/dns-query#♻️ БезVPN
-    - https://dns.comss.one/dns-query#♻️ БезVPN
-    - https://router.comss.one/dns-query#♻️ БезVPN
+    - https://94.140.14.14/dns-query#♻️ БезVPN
     - https://77.88.8.8/dns-query#♻️ БезVPN
 
   direct-nameserver-follow-policy: true
@@ -739,15 +739,13 @@ dns:
   direct-nameserver:
     - https://9.9.9.9/dns-query#♻️ БезVPN
     - https://8.8.8.8/dns-query#♻️ БезVPN
-    - https://dns.comss.one/dns-query#♻️ БезVPN
-    - https://router.comss.one/dns-query#♻️ БезVPN
+    - https://94.140.14.14/dns-query#♻️ БезVPN
     - https://77.88.8.8/dns-query#♻️ БезVPN
 
   nameserver:
     - https://9.9.9.9/dns-query#🌍 Global
     - https://8.8.8.8/dns-query#🌍 Global
-    - https://dns.comss.one/dns-query#🌍 Global
-    - https://router.comss.one/dns-query#🌍 Global
+    - https://94.140.14.14/dns-query#🌍 Global
     - https://77.88.8.8/dns-query#🌍 Global
 
   nameserver-policy:
@@ -755,17 +753,13 @@ dns:
       - system
 
     "rule-set:ru-list":
-      - https://dns.comss.one/dns-query#⚪️🔵🔴 РФ
-      - https://router.comss.one/dns-query#⚪️🔵🔴 РФ
       - https://77.88.8.8/dns-query#⚪️🔵🔴 РФ
-      - https://77.88.8.1/dns-query#⚪️🔵🔴 РФ
       - system
 
     "rule-set:ru-blocklist":
       - https://9.9.9.9/dns-query#🔒 VPN
       - https://8.8.8.8/dns-query#🔒 VPN
-      - https://dns.comss.one/dns-query#🔒 VPN
-      - https://router.comss.one/dns-query#🔒 VPN
+      - https://94.140.14.14/dns-query#🔒 VPN
 
 proxies:
   - name: ♻️ БезVPN
@@ -791,9 +785,9 @@ proxy-groups:
     remnawave:
       include-proxies: false
     proxies:
-      - 🌀 Заблокированное
-      - 👻 Все кроме РФ
-  
+      - ♻️ БезVPN
+      - 🔒 VPN
+
   - name: 🎲 Автовыбор
     type: fallback
     remnawave:
@@ -803,22 +797,6 @@ proxy-groups:
     interval: 300
     hidden: true
     lazy: true
-
-  - name: 🌀 Заблокированное
-    type: select
-    hidden: true
-    remnawave:
-      include-proxies: false
-    proxies:
-      - ♻️ БезVPN
-  
-  - name: 👻 Все кроме РФ
-    type: select
-    hidden: true
-    remnawave:
-      include-proxies: false
-    proxies:
-      - 🔒 VPN
 
   - name: ⚪️🔵🔴 РФ
     type: select
@@ -853,6 +831,18 @@ rule-providers:
     url: https://github.com/Sn1pp1/mymihomofiles/raw/refs/heads/main/output/direct-list.mrs
     path: ./rule-sets/direct-list.mrs
     proxy: 🔒 VPN
+  novpn:
+    type: inline
+    behavior: classical
+    payload:
+      - OR,((DST-PORT,5223),(DOMAIN-SUFFIX,push.apple.com))
+      - OR,((DST-PORT,5228-5230),(DOMAIN-KEYWORD,mtalk),(DOMAIN-SUFFIX,fcm.googleapis.com))
+      - PROCESS-NAME-REGEX,(?i).*tailscale.*
+      - PROCESS-NAME-REGEX,(?i).*wireguard.*
+      - PROCESS-NAME-REGEX,(?i).*netbird.*
+      - PROCESS-NAME-REGEX,(?i).*anydesk.*
+      - PROCESS-NAME-REGEX,(?i).*rustdesk.*
+      - PROCESS-NAME-REGEX,(?i).*teamviewer.*
   torrent-list:
     type: http
     behavior: domain
@@ -914,6 +904,25 @@ rule-providers:
     url: https://github.com/Sn1pp1/mymihomofiles/raw/refs/heads/main/output/ru-blocklist-ip.mrs
     path: ./rule-sets/ru-blocklist-ip.mrs
     proxy: 🔒 VPN
+  discord-vc:
+    type: inline
+    behavior: classical
+    payload:
+      - AND,((IP-CIDR,138.128.136.0/21),(NETWORK,udp),(DST-PORT,50000-50100))
+      - AND,((IP-CIDR,162.158.0.0/15),(NETWORK,udp),(DST-PORT,50000-50100))
+      - AND,((IP-CIDR,172.64.0.0/13),(NETWORK,udp),(DST-PORT,50000-50100))
+      - AND,((IP-CIDR,34.0.0.0/15),(NETWORK,udp),(DST-PORT,50000-50100))
+      - AND,((IP-CIDR,34.2.0.0/15),(NETWORK,udp),(DST-PORT,50000-50100))
+      - AND,((IP-CIDR,35.192.0.0/12),(NETWORK,udp),(DST-PORT,50000-50100))
+      - AND,((IP-CIDR,35.208.0.0/12),(NETWORK,udp),(DST-PORT,50000-50100))
+      - AND,((IP-CIDR,5.200.14.128/25),(NETWORK,udp),(DST-PORT,50000-50100))
+      - AND,((IP-CIDR,66.22.192.0/18),(NETWORK,udp),(DST-PORT,50000-50100))
+      - AND,((NETWORK,udp),(DST-PORT,19200-19500))
+  discord-process:
+    type: inline
+    behavior: classical
+    payload:
+      - PROCESS-NAME-REGEX,(?i).*discord.*
   ru-list:
     type: http
     behavior: domain
@@ -930,11 +939,12 @@ rule-providers:
     url: https://github.com/Sn1pp1/mymihomofiles/raw/refs/heads/main/output/ru-list-ip.mrs
     path: ./rule-sets/ru-list-ip.mrs
     proxy: 🔒 VPN
-
+      
 rules:
   - RULE-SET,private,♻️ БезVPN
   - RULE-SET,private-ip,♻️ БезVPN,no-resolve
   - RULE-SET,direct-list,♻️ БезVPN
+  - RULE-SET,novpn,♻️ БезVPN
   - RULE-SET,torrent-list,♻️ БезVPN
   - RULE-SET,torrent-process,♻️ БезVPN
   - RULE-SET,games-list,♻️ БезVPN
@@ -943,6 +953,8 @@ rules:
   - RULE-SET,youtube,📺 YouTube
   - RULE-SET,ru-blocklist,🔒 VPN
   - RULE-SET,ru-blocklist-ip,🔒 VPN,no-resolve
+  - RULE-SET,discord-vc,🔒 VPN
+  - RULE-SET,discord-process,🔒 VPN
   - RULE-SET,ru-list,⚪️🔵🔴 РФ
   - RULE-SET,ru-list-ip,⚪️🔵🔴 РФ,no-resolve
   - MATCH,🌍 Global
