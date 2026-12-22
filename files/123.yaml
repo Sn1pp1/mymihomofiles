@@ -832,17 +832,13 @@ rule-providers:
     path: ./rule-sets/direct-list.mrs
     proxy: 🔒 VPN
   novpn:
-    type: inline
+    type: http
     behavior: classical
-    payload:
-      - OR,((DST-PORT,5223),(DOMAIN-SUFFIX,push.apple.com))
-      - OR,((DST-PORT,5228-5230),(DOMAIN-KEYWORD,mtalk),(DOMAIN-SUFFIX,fcm.googleapis.com))
-      - PROCESS-NAME-REGEX,(?i).*tailscale.*
-      - PROCESS-NAME-REGEX,(?i).*wireguard.*
-      - PROCESS-NAME-REGEX,(?i).*netbird.*
-      - PROCESS-NAME-REGEX,(?i).*anydesk.*
-      - PROCESS-NAME-REGEX,(?i).*rustdesk.*
-      - PROCESS-NAME-REGEX,(?i).*teamviewer.*
+    format: yaml
+    interval: 43200
+    url: https://github.com/Sn1pp1/mymihomofiles/raw/refs/heads/main/output/novpn.yaml
+    path: ./rule-sets/novpn.yaml
+    proxy: 🔒 VPN
   torrent-list:
     type: http
     behavior: domain
@@ -872,6 +868,7 @@ rule-providers:
     behavior: classical
     payload:
       - IP-CIDR,87.228.58.62/32
+      - IP-CIDR,212.41.28.8/32
   games-process:
     type: http
     behavior: classical
@@ -888,6 +885,13 @@ rule-providers:
     url: https://github.com/Sn1pp1/mymihomofiles/raw/refs/heads/main/output/youtube.mrs
     path: ./rule-sets/youtube.mrs
     proxy: 🔒 VPN
+  youtube-process:
+    type: inline
+    behavior: classical
+    payload:
+      - PROCESS-NAME-REGEX,(?i).*youtube.*
+      - DOMAIN-KEYWORD,googlevideo
+      - DOMAIN-KEYWORD,youtube
   ru-blocklist:
     type: http
     behavior: domain
@@ -904,20 +908,20 @@ rule-providers:
     url: https://github.com/Sn1pp1/mymihomofiles/raw/refs/heads/main/output/ru-blocklist-ip.mrs
     path: ./rule-sets/ru-blocklist-ip.mrs
     proxy: 🔒 VPN
-  discord-vc:
+  telegram-process:
     type: inline
     behavior: classical
     payload:
-      - AND,((IP-CIDR,138.128.136.0/21),(NETWORK,udp),(DST-PORT,50000-50100))
-      - AND,((IP-CIDR,162.158.0.0/15),(NETWORK,udp),(DST-PORT,50000-50100))
-      - AND,((IP-CIDR,172.64.0.0/13),(NETWORK,udp),(DST-PORT,50000-50100))
-      - AND,((IP-CIDR,34.0.0.0/15),(NETWORK,udp),(DST-PORT,50000-50100))
-      - AND,((IP-CIDR,34.2.0.0/15),(NETWORK,udp),(DST-PORT,50000-50100))
-      - AND,((IP-CIDR,35.192.0.0/12),(NETWORK,udp),(DST-PORT,50000-50100))
-      - AND,((IP-CIDR,35.208.0.0/12),(NETWORK,udp),(DST-PORT,50000-50100))
-      - AND,((IP-CIDR,5.200.14.128/25),(NETWORK,udp),(DST-PORT,50000-50100))
-      - AND,((IP-CIDR,66.22.192.0/18),(NETWORK,udp),(DST-PORT,50000-50100))
-      - AND,((NETWORK,udp),(DST-PORT,19200-19500))
+      - PROCESS-NAME-REGEX,(?i).*telegram.*
+      - DOMAIN-KEYWORD,telegram
+  discord:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 43200
+    url: https://github.com/Sn1pp1/mymihomofiles/raw/refs/heads/main/output/discord.yaml
+    path: ./rule-sets/discord.yaml
+    proxy: 🔒 VPN
   discord-process:
     type: inline
     behavior: classical
@@ -939,7 +943,7 @@ rule-providers:
     url: https://github.com/Sn1pp1/mymihomofiles/raw/refs/heads/main/output/ru-list-ip.mrs
     path: ./rule-sets/ru-list-ip.mrs
     proxy: 🔒 VPN
-      
+
 rules:
   - RULE-SET,private,♻️ БезVPN
   - RULE-SET,private-ip,♻️ БезVPN,no-resolve
@@ -951,9 +955,11 @@ rules:
   - RULE-SET,games-list-ip,♻️ БезVPN,no-resolve
   - RULE-SET,games-process,♻️ БезVPN
   - RULE-SET,youtube,📺 YouTube
+  - RULE-SET,youtube-process,📺 YouTube
   - RULE-SET,ru-blocklist,🔒 VPN
   - RULE-SET,ru-blocklist-ip,🔒 VPN,no-resolve
-  - RULE-SET,discord-vc,🔒 VPN
+  - RULE-SET,telegram-process,🔒 VPN
+  - RULE-SET,discord,🔒 VPN,no-resolve
   - RULE-SET,discord-process,🔒 VPN
   - RULE-SET,ru-list,⚪️🔵🔴 РФ
   - RULE-SET,ru-list-ip,⚪️🔵🔴 РФ,no-resolve
