@@ -1,0 +1,12 @@
+payload:
+  - DST-PORT,5223
+  - DOMAIN-SUFFIX,push.apple.com
+  - DST-PORT,5228-5230
+  - DOMAIN-KEYWORD,mtalk
+  - DOMAIN-SUFFIX,fcm.googleapis.com
+  - PROCESS-NAME-REGEX,(?i).*tailscale.*
+  - PROCESS-NAME-REGEX,(?i).*wireguard.*
+  - PROCESS-NAME-REGEX,(?i).*netbird.*
+  - PROCESS-NAME-REGEX,(?i).*anydesk.*
+  - PROCESS-NAME-REGEX,(?i).*rustdesk.*
+  - PROCESS-NAME-REGEX,(?i).*teamviewer.*
