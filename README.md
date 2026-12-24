@@ -17,8 +17,13 @@
 - Основной источник: GitHub
 - Запасной источник: jsDelivr
 
-Скопируйте ссылку кнопкой в правом верхнем углу блока:
+<details>
+<summary>Скопировать ссылку для Prizrak-Box</summary>
+
+Нажмите кнопку копирования в правом верхнем углу блока:
 
 ```text
 prizrak-box://template/add/https://github.com/Sn1pp1/mymihomofiles/raw/refs/heads/main/files/template.yaml#name=snp&update-interval=12&fallback=https://cdn.jsdelivr.net/gh/Sn1pp1/mymihomofiles@main/files/template.yaml
 ```
+
+</details>
