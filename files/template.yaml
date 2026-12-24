@@ -867,11 +867,13 @@ rule-providers:
     path: ./rule-sets/games-list.mrs
     proxy: 🔒 VPN
   games-list-ip:
-    type: inline
-    behavior: classical
-    payload:
-      - IP-CIDR,87.228.58.62/32
-      - IP-CIDR,212.41.28.8/32
+    type: http
+    behavior: ipcidr
+    format: mrs
+    interval: 43200
+    url: https://github.com/Sn1pp1/mymihomofiles/raw/refs/heads/main/output/games-list-ip.mrs
+    path: ./rule-sets/games-list-ip.mrs
+    proxy: 🔒 VPN
   games-process:
     type: http
     behavior: classical
