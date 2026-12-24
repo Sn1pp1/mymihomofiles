@@ -75,21 +75,66 @@ declare -A GEOIP_YAML=()
 echo "⚙️ Скачиваем mihomo..."
 if ! command -v jq &> /dev/null; then
     echo "⚠️ jq не найден, устанавливаем..."
-    sudo apt-get update && sudo apt-get install -y jq >/dev/null 2>&1 || true
+    if command -v sudo &> /dev/null; then
+        sudo apt-get update && sudo apt-get install -y jq
+    else
+        apt-get update && apt-get install -y jq
+    fi
 fi
 
-LATEST_JSON=$(curl -sL --retry 3 --retry-delay 2 https://api.github.com/repos/MetaCubeX/mihomo/releases/latest)
-MIHOMO_VERSION=$(echo "$LATEST_JSON" | jq -r '.tag_name')
-echo "📦 Версия: ${MIHOMO_VERSION}"
-
-MIHOMO_URL=$(echo "$LATEST_JSON" | jq -r '.assets[].browser_download_url' | grep -E 'mihomo-linux-amd64-compatible.*\.gz$' | head -1)
-[[ -z "$MIHOMO_URL" ]] && MIHOMO_URL=$(echo "$LATEST_JSON" | jq -r '.assets[].browser_download_url' | grep -E 'mihomo-linux-amd64-v.*\.gz$' | head -1)
-[[ -z "$MIHOMO_URL" ]] && MIHOMO_URL=$(echo "$LATEST_JSON" | jq -r '.assets[].browser_download_url' | grep -E 'mihomo-linux-amd64.*\.gz$' | grep -v '\.pkg\.tar' | head -1)
-
-if [[ -z "$MIHOMO_URL" ]]; then
-    echo "❌ Не удалось найти URL для скачивания mihomo"
+if ! command -v jq &> /dev/null; then
+    echo "❌ jq недоступен — невозможно обработать метаданные релиза"
     exit 1
 fi
+
+# Получаем и проверяем метаданные релиза. Повторяем запрос, если GitHub
+# вернул ошибку, некорректный JSON или неполный ответ без нужного asset.
+MIHOMO_VERSION=""
+MIHOMO_URL=""
+RELEASE_API="https://api.github.com/repos/MetaCubeX/mihomo/releases/latest"
+
+for ATTEMPT in {1..5}; do
+    echo "  🔍 Запрос GitHub API (попытка $ATTEMPT/5)..."
+
+    if LATEST_JSON=$(curl -fsSL --retry 2 --retry-all-errors --retry-delay 2 \
+        --connect-timeout 10 --max-time 45 \
+        -H "Accept: application/vnd.github+json" \
+        -H "X-GitHub-Api-Version: 2022-11-28" \
+        "$RELEASE_API"); then
+
+        MIHOMO_VERSION=$(jq -er '.tag_name | select(type == "string" and length > 0)' \
+            <<< "$LATEST_JSON" 2>/dev/null || true)
+
+        MIHOMO_URL=$(jq -r '
+            ([.assets[]?.browser_download_url? // empty]
+                | map(select(test("mihomo-linux-amd64-compatible.*\\.gz$"))))[0]
+            // ([.assets[]?.browser_download_url? // empty]
+                | map(select(test("mihomo-linux-amd64-v.*\\.gz$"))))[0]
+            // ([.assets[]?.browser_download_url? // empty]
+                | map(select(test("mihomo-linux-amd64.*\\.gz$") and (test("\\.pkg\\.tar$") | not))))[0]
+            // empty
+        ' <<< "$LATEST_JSON" 2>/dev/null || true)
+
+        if [[ -n "$MIHOMO_VERSION" && -n "$MIHOMO_URL" && "$MIHOMO_URL" == https://* ]]; then
+            break
+        fi
+    fi
+
+    MIHOMO_VERSION=""
+    MIHOMO_URL=""
+    echo "  ⚠️ GitHub API вернул неполные или некорректные данные"
+    if [[ "$ATTEMPT" -lt 5 ]]; then
+        sleep 3
+    fi
+done
+
+if [[ -z "$MIHOMO_VERSION" || -z "$MIHOMO_URL" ]]; then
+    echo "❌ Не удалось получить корректный релиз Mihomo и URL архива после 5 попыток"
+    exit 1
+fi
+
+echo "📦 Версия: ${MIHOMO_VERSION}"
+echo "📥 Архив: ${MIHOMO_URL}"
 
 curl -fL --retry 3 --retry-delay 2 "$MIHOMO_URL" -o "$TEMP_DIR/mihomo.gz"
 gunzip -f "$TEMP_DIR/mihomo.gz"
