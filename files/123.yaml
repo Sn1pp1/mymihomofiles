@@ -1,3 +1,9 @@
+prizrak-box:
+  template-name: "snp"
+  template-update-interval: 12
+
+
+
 remnawave:
   includeHiddenHosts: false
 
