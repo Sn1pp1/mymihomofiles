@@ -637,6 +637,7 @@ dns:
     - "rule-set:private"
     - "rule-set:direct-list"
     - "rule-set:games-list"
+    - "+.board.zash.run.place"
     - "localhost"
     - "+.lan"
     - "+.local"
@@ -724,28 +725,28 @@ dns:
 
   default-nameserver:
     - https://9.9.9.9/dns-query
-    - https://8.8.8.8/dns-query
     - https://94.140.14.14/dns-query
+    - https://76.76.2.11
     - https://77.88.8.8/dns-query
 
   proxy-server-nameserver:
     - https://9.9.9.9/dns-query#♻️ БезVPN
-    - https://8.8.8.8/dns-query#♻️ БезVPN
     - https://94.140.14.14/dns-query#♻️ БезVPN
+    - https://76.76.2.11#♻️ БезVPN
     - https://77.88.8.8/dns-query#♻️ БезVPN
 
   direct-nameserver-follow-policy: true
 
   direct-nameserver:
     - https://9.9.9.9/dns-query#♻️ БезVPN
-    - https://8.8.8.8/dns-query#♻️ БезVPN
     - https://94.140.14.14/dns-query#♻️ БезVPN
+    - https://76.76.2.11#♻️ БезVPN
     - https://77.88.8.8/dns-query#♻️ БезVPN
 
   nameserver:
     - https://9.9.9.9/dns-query#🌍 Global
-    - https://8.8.8.8/dns-query#🌍 Global
     - https://94.140.14.14/dns-query#🌍 Global
+    - https://76.76.2.11#🌍 Global
     - https://77.88.8.8/dns-query#🌍 Global
 
   nameserver-policy:
@@ -758,8 +759,8 @@ dns:
 
     "rule-set:ru-blocklist":
       - https://9.9.9.9/dns-query#🔒 VPN
-      - https://8.8.8.8/dns-query#🔒 VPN
       - https://94.140.14.14/dns-query#🔒 VPN
+      - https://76.76.2.11#🔒 VPN
 
 proxies:
   - name: ♻️ БезVPN
@@ -771,7 +772,7 @@ proxy-groups:
     icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Lock.png
     type: select
     proxies:
-      - 🎲 Автовыбор
+      - ⚡️ Авто
 
   - name: 📺 YouTube
     icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/YouTube.png
@@ -788,15 +789,17 @@ proxy-groups:
       - ♻️ БезVPN
       - 🔒 VPN
 
-  - name: 🎲 Автовыбор
-    type: fallback
+  - name: ⚡️ Авто
+    icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Auto.png
+    type: url-test
+    lazy: true
+    hidden: true
+    tolerance: 50
+    url: https://www.gstatic.com/generate_204
+    interval: 300
     remnawave:
       include-proxies: true
       shuffle-proxies-order: true
-    url: https://www.gstatic.com/generate_204
-    interval: 300
-    hidden: true
-    lazy: true
 
   - name: ⚪️🔵🔴 РФ
     type: select
