@@ -13,9 +13,15 @@ trap 'rm -rf "$TEMP_DIR"' EXIT
 
 check_http_response() {
     local url="$1"
-    # Используем GET вместо HEAD (-I), так как GitHub raw-ссылки иногда некорректно отвечают на HEAD
+    # GET вместо HEAD: некоторые raw/CDN endpoints некорректно обрабатывают HEAD.
+    # Повторяем временные сетевые ошибки и не считаем HTTP 4xx/5xx успешным ответом.
     local response
-    response=$(curl -sL --max-time 5 -o /dev/null -w "%{http_code}" "$url" 2>/dev/null)
+    if ! response=$(curl --fail --silent --show-error --location \
+        --retry 3 --retry-all-errors --retry-delay 2 \
+        --connect-timeout 10 --max-time 20 \
+        -o /dev/null -w "%{http_code}" "$url" 2>/dev/null); then
+        return 1
+    fi
     [[ "$response" == "200" ]]
 }
 
@@ -171,7 +177,7 @@ if [[ ${#GEOSITE_TXT[@]} -gt 0 ]]; then
         echo "  ✅ HTTP OK"
         
         echo "  📥 Скачиваем..."
-        curl -sL --retry 3 --retry-delay 2 "$SOURCE_URL" -o "$TEMP_DIR/${NAME}.txt"
+        curl -fsSL --retry 3 --retry-all-errors --retry-delay 2 --connect-timeout 10 --max-time 120 "$SOURCE_URL" -o "$TEMP_DIR/${NAME}.txt"
         
         if ! check_file_size "$TEMP_DIR/${NAME}.txt" 1; then
             echo "  ❌ Файл не скачался или пуст"
@@ -301,7 +307,7 @@ if [[ ${#GEOSITE_YAML[@]} -gt 0 ]]; then
         echo "  ✅ HTTP OK"
         
         echo "  📥 Скачиваем..."
-        curl -sL --retry 3 --retry-delay 2 "$SOURCE_URL" -o "$TEMP_DIR/${NAME}.yaml"
+        curl -fsSL --retry 3 --retry-all-errors --retry-delay 2 --connect-timeout 10 --max-time 120 "$SOURCE_URL" -o "$TEMP_DIR/${NAME}.yaml"
         
         if ! check_file_size "$TEMP_DIR/${NAME}.yaml" 10; then
             echo "  ❌ Файл не скачался или слишком мал"
@@ -424,7 +430,7 @@ if [[ ${#GEOIP_TXT[@]} -gt 0 ]]; then
         fi
         
         echo "  📥 Скачиваем..."
-        curl -sL --retry 3 --retry-delay 2 "$SOURCE_URL" -o "$TEMP_DIR/${NAME}.txt"
+        curl -fsSL --retry 3 --retry-all-errors --retry-delay 2 --connect-timeout 10 --max-time 120 "$SOURCE_URL" -o "$TEMP_DIR/${NAME}.txt"
         
         if ! check_file_size "$TEMP_DIR/${NAME}.txt" 1; then
             echo "  ❌ Файл не скачался"
@@ -544,7 +550,7 @@ if [[ ${#GEOIP_YAML[@]} -gt 0 ]]; then
         fi
         
         echo "  📥 Скачиваем..."
-        curl -sL --retry 3 --retry-delay 2 "$SOURCE_URL" -o "$TEMP_DIR/${NAME}.yaml"
+        curl -fsSL --retry 3 --retry-all-errors --retry-delay 2 --connect-timeout 10 --max-time 120 "$SOURCE_URL" -o "$TEMP_DIR/${NAME}.yaml"
         
         if ! check_file_size "$TEMP_DIR/${NAME}.yaml" 10; then
             echo "  ❌ Файл не скачался или слишком мал"
