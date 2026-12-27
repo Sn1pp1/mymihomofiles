@@ -774,12 +774,6 @@ proxy-groups:
     proxies:
       - ⚡️ Авто
 
-  - name: 📺 YouTube
-    icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/YouTube.png
-    type: select
-    proxies:
-      - 🔒 VPN
-
   - name: 🌍 Global
     icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Global.png
     type: select
@@ -882,21 +876,6 @@ rule-providers:
     url: https://github.com/Sn1pp1/mymihomofiles/raw/refs/heads/main/output/games-process.yaml
     path: ./rule-sets/games-process.yaml
     proxy: 🔒 VPN
-  youtube:
-    type: http
-    behavior: domain
-    format: mrs
-    interval: 43200
-    url: https://github.com/Sn1pp1/mymihomofiles/raw/refs/heads/main/output/youtube.mrs
-    path: ./rule-sets/youtube.mrs
-    proxy: 🔒 VPN
-  youtube-process:
-    type: inline
-    behavior: classical
-    payload:
-      - PROCESS-NAME-REGEX,(?i).*youtube.*
-      - DOMAIN-KEYWORD,googlevideo
-      - DOMAIN-KEYWORD,youtube
   ru-blocklist:
     type: http
     behavior: domain
@@ -913,12 +892,6 @@ rule-providers:
     url: https://github.com/Sn1pp1/mymihomofiles/raw/refs/heads/main/output/ru-blocklist-ip.mrs
     path: ./rule-sets/ru-blocklist-ip.mrs
     proxy: 🔒 VPN
-  telegram-process:
-    type: inline
-    behavior: classical
-    payload:
-      - PROCESS-NAME-REGEX,(?i).*telegram.*
-      - DOMAIN-KEYWORD,telegram
   discord:
     type: http
     behavior: classical
@@ -932,6 +905,19 @@ rule-providers:
     behavior: classical
     payload:
       - PROCESS-NAME-REGEX,(?i).*discord.*
+  youtube-process:
+    type: inline
+    behavior: classical
+    payload:
+      - PROCESS-NAME-REGEX,(?i).*youtube.*
+      - DOMAIN-KEYWORD,googlevideo
+      - DOMAIN-KEYWORD,youtube
+  telegram-process:
+    type: inline
+    behavior: classical
+    payload:
+      - PROCESS-NAME-REGEX,(?i).*telegram.*
+      - DOMAIN-KEYWORD,telegram
   ru-list:
     type: http
     behavior: domain
@@ -959,13 +945,12 @@ rules:
   - RULE-SET,games-list,♻️ БезVPN
   - RULE-SET,games-list-ip,♻️ БезVPN,no-resolve
   - RULE-SET,games-process,♻️ БезVPN
-  - RULE-SET,youtube,📺 YouTube
-  - RULE-SET,youtube-process,📺 YouTube
   - RULE-SET,ru-blocklist,🔒 VPN
   - RULE-SET,ru-blocklist-ip,🔒 VPN,no-resolve
-  - RULE-SET,telegram-process,🔒 VPN
   - RULE-SET,discord,🔒 VPN,no-resolve
   - RULE-SET,discord-process,🔒 VPN
+  - RULE-SET,youtube-process,🔒 VPN
+  - RULE-SET,telegram-process,🔒 VPN
   - RULE-SET,ru-list,⚪️🔵🔴 РФ
   - RULE-SET,ru-list-ip,⚪️🔵🔴 РФ,no-resolve
   - MATCH,🌍 Global
