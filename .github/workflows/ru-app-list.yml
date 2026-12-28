@@ -1,0 +1,44 @@
+name: Update RU app rules
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/ru-app-list.yml'
+      - 'scripts/build_ru_app_list.py'
+      - 'rules/ru-app-list-custom.txt'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ru-app-list-update
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Build merged rule list
+        run: python scripts/build_ru_app_list.py
+
+      - name: Commit generated list if changed
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: 'Update RU app rules'
+          file_pattern: 'output/ru-app-list.yaml'
+          commit_user_name: 'github-actions[bot]'
+          commit_user_email: 'github-actions[bot]@users.noreply.github.com'
