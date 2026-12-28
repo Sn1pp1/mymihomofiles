@@ -1,6 +1,11 @@
 name: Convert to MRS
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/convert.yml'
+      - 'scripts/convert.sh'
   schedule:
     - cron: '0 */6 * * *'
   workflow_dispatch:
