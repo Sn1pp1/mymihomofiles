@@ -7,15 +7,15 @@ on:
   push:
     branches: [main]
     paths:
-      - '.github/workflows/ru-app-list.yml'
+      - '.github/workflows/ruapp-process.yml'
       - 'scripts/build_ru_app_list.py'
-      - 'rules/ru-app-list-custom.txt'
+      - 'rules/ruapp-process-custom.txt'
 
 permissions:
   contents: write
 
 concurrency:
-  group: ru-app-list-update
+  group: ruapp-process-update
   cancel-in-progress: false
 
 jobs:
@@ -39,6 +39,6 @@ jobs:
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: 'Update RU app rules'
-          file_pattern: 'output/ru-app-list.yaml'
+          file_pattern: 'output/ruapp-process.yaml'
           commit_user_name: 'github-actions[bot]'
           commit_user_email: 'github-actions[bot]@users.noreply.github.com'
