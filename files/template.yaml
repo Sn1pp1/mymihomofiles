@@ -746,17 +746,36 @@ dns:
     - https://77.88.8.8/dns-query#🌍 Global
 
   nameserver-policy:
+    # Локальные и приватные домены
     "rule-set:private":
       - system
 
+    # Российские домены
     "rule-set:ru-list":
       - https://77.88.8.8/dns-query#⚪️🔵🔴 РФ
       - system
 
+    # Домены, заблокированные в РФ: DNS через VPN
     "rule-set:ru-blocklist":
       - https://76.76.2.11#🔒 VPN
       - https://9.9.9.9/dns-query#🔒 VPN
       - https://1.1.1.1/dns-query#🔒 VPN
+
+    # Домены, которые маршрутизируются напрямую
+    "rule-set:direct-list":
+      - https://76.76.2.11#♻️ БезVPN
+      - https://9.9.9.9/dns-query#♻️ БезVPN
+      - https://77.88.8.8/dns-query#♻️ БезVPN
+
+    "rule-set:torrent-list":
+      - https://76.76.2.11#♻️ БезVPN
+      - https://9.9.9.9/dns-query#♻️ БезVPN
+      - https://77.88.8.8/dns-query#♻️ БезVPN
+
+    "rule-set:games-list":
+      - https://76.76.2.11#♻️ БезVPN
+      - https://9.9.9.9/dns-query#♻️ БезVPN
+      - https://77.88.8.8/dns-query#♻️ БезVPN
 
 proxies:
   - name: ♻️ БезVPN
