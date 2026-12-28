@@ -648,6 +648,43 @@ if [[ ${#GEOIP_MRS[@]} -gt 0 ]]; then
 fi
 
 # ============================================
+# ПРОВЕРКА ПОЛНОТЫ РЕЗУЛЬТАТОВ
+# ============================================
+EXPECTED_OUTPUTS=(
+    "ru-blocklist.mrs"
+    "ru-list.mrs"
+    "direct-list.mrs"
+    "games-list.mrs"
+    "torrent-list.mrs"
+    "private.mrs"
+    "youtube.mrs"
+    "ru-blocklist-ip.mrs"
+    "ru-list-ip.mrs"
+    "games-list-ip.mrs"
+    "private-ip.mrs"
+)
+
+MISSING_OUTPUTS=0
+for FILE in "${EXPECTED_OUTPUTS[@]}"; do
+    if [[ ! -s "$OUTPUT_DIR/$FILE" ]]; then
+        echo "❌ Отсутствует или пустой обязательный файл: $OUTPUT_DIR/$FILE"
+        MISSING_OUTPUTS=$((MISSING_OUTPUTS + 1))
+    else
+        echo "✅ Проверен: $OUTPUT_DIR/$FILE"
+    fi
+done
+
+if [[ "$MISSING_OUTPUTS" -gt 0 ]]; then
+    echo "❌ Проверка полноты не пройдена: отсутствует файлов — $MISSING_OUTPUTS"
+    exit 1
+fi
+
+if [[ "$TOTAL_FILES" -ne "${#EXPECTED_OUTPUTS[@]}" ]]; then
+    echo "❌ Ожидалось обработать ${#EXPECTED_OUTPUTS[@]} файлов, обработано: $TOTAL_FILES"
+    exit 1
+fi
+
+# ============================================
 # ФИНАЛЬНЫЙ ОТЧЕТ
 # ============================================
 echo ""
