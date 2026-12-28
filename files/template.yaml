@@ -724,29 +724,25 @@ dns:
     - "stun.*.*.*"
 
   default-nameserver:
-    - https://9.9.9.9/dns-query
-    - https://94.140.14.14/dns-query
     - https://76.76.2.11
+    - https://9.9.9.9/dns-query
     - https://77.88.8.8/dns-query
 
   proxy-server-nameserver:
-    - https://9.9.9.9/dns-query#♻️ БезVPN
-    - https://94.140.14.14/dns-query#♻️ БезVPN
     - https://76.76.2.11#♻️ БезVPN
+    - https://9.9.9.9/dns-query#♻️ БезVPN
     - https://77.88.8.8/dns-query#♻️ БезVPN
 
   direct-nameserver-follow-policy: true
 
   direct-nameserver:
-    - https://9.9.9.9/dns-query#♻️ БезVPN
-    - https://94.140.14.14/dns-query#♻️ БезVPN
     - https://76.76.2.11#♻️ БезVPN
+    - https://9.9.9.9/dns-query#♻️ БезVPN
     - https://77.88.8.8/dns-query#♻️ БезVPN
 
   nameserver:
-    - https://9.9.9.9/dns-query#🌍 Global
-    - https://94.140.14.14/dns-query#🌍 Global
     - https://76.76.2.11#🌍 Global
+    - https://9.9.9.9/dns-query#🌍 Global
     - https://77.88.8.8/dns-query#🌍 Global
 
   nameserver-policy:
@@ -758,9 +754,9 @@ dns:
       - system
 
     "rule-set:ru-blocklist":
-      - https://9.9.9.9/dns-query#🔒 VPN
-      - https://94.140.14.14/dns-query#🔒 VPN
       - https://76.76.2.11#🔒 VPN
+      - https://9.9.9.9/dns-query#🔒 VPN
+      - https://1.1.1.1/dns-query#🔒 VPN
 
 proxies:
   - name: ♻️ БезVPN
