@@ -231,7 +231,6 @@ dns:
     "rule-set:ru-blocklist":
       - https://76.76.2.11#🔒 VPN
       - https://9.9.9.9/dns-query#🔒 VPN
-      - https://1.1.1.1/dns-query#🔒 VPN
 
 proxies:
   - name: ♻️ БезVPN
