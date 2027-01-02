@@ -212,7 +212,7 @@ dns:
     "rule-set:ru-list":
       - https://77.88.8.8/dns-query#⚪️🔵🔴 РФ
       - system
-    
+
     "rule-set:direct-list":
       - https://76.76.2.11#♻️ БезVPN
       - https://9.9.9.9/dns-query#♻️ БезVPN
@@ -241,6 +241,7 @@ proxy-groups:
   - name: 🔒 VPN
     icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Lock.png
     type: select
+    exclude-filter: "Самый быстрый"
     proxies:
       - 🎲 Авто
 
@@ -259,6 +260,7 @@ proxy-groups:
       include-proxies: true
       shuffle-proxies-order: true
     url: "https://www.gstatic.com/generate_204"
+    exclude-filter: "Самый быстрый"
     interval: 300
     hidden: true
     lazy: true
@@ -295,6 +297,14 @@ rule-providers:
     interval: 43200
     url: https://github.com/Sn1pp1/mymihomofiles/raw/refs/heads/main/output/direct-list.mrs
     path: ./rule-sets/direct-list.mrs
+    proxy: 🔒 VPN
+  direct-list-ip:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    interval: 43200
+    url: https://github.com/Sn1pp1/mymihomofiles/raw/refs/heads/main/output/direct-list-ip.mrs
+    path: ./rule-sets/direct-list-ip.mrs
     proxy: 🔒 VPN
   novpn:
     type: http
@@ -415,6 +425,7 @@ rules:
   - RULE-SET,private,♻️ БезVPN
   - RULE-SET,private-ip,♻️ БезVPN,no-resolve
   - RULE-SET,direct-list,♻️ БезVPN
+  - RULE-SET,direct-list-ip,♻️ БезVPN,no-resolve
   - RULE-SET,novpn,♻️ БезVPN
   - RULE-SET,torrent-list,♻️ БезVPN
   - RULE-SET,torrent-process,♻️ БезVPN
