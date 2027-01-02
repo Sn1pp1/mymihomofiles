@@ -50,7 +50,7 @@ check_file_size() {
 declare -A GEOSITE_TXT=(
     ["ru-blocklist"]="https://github.com/Sn1pp1/mygeofiles/raw/refs/heads/main/files/ru-blocklist.txt"
     ["ru-list"]="https://github.com/Sn1pp1/mygeofiles/raw/refs/heads/main/files/ru-list.txt"
-    ["direct-list"]="https://github.com/Sn1pp1/mygeofiles/raw/refs/heads/main/files/direct-list.txt" 
+    ["direct-list"]="https://github.com/Sn1pp1/mygeofiles/raw/refs/heads/main/files/direct-list.txt"
     ["games-list"]="https://github.com/Sn1pp1/mygeofiles/raw/refs/heads/main/files/games-list.txt"
     ["torrent-list"]="https://github.com/Sn1pp1/mygeofiles/raw/refs/heads/main/files/torrent-list.txt"
 )
@@ -65,6 +65,7 @@ declare -A GEOSITE_YAML=()
 declare -A GEOIP_TXT=(
     ["ru-blocklist-ip"]="https://github.com/Sn1pp1/mygeofiles/raw/refs/heads/main/files/ru-blocklist-ip.txt"
     ["ru-list-ip"]="https://github.com/Sn1pp1/mygeofiles/raw/refs/heads/main/files/ru-list-ip.txt"
+    ["direct-list-ip"]="https://github.com/Sn1pp1/mygeofiles/raw/refs/heads/main/files/direct-list-ip.txt"
     ["games-list-ip"]="https://github.com/Sn1pp1/mygeofiles/raw/refs/heads/main/files/games-list-ip.txt"
 )
 
