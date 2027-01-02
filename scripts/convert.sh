@@ -662,6 +662,7 @@ EXPECTED_OUTPUTS=(
     "ru-blocklist-ip.mrs"
     "ru-list-ip.mrs"
     "games-list-ip.mrs"
+    "direct-list-ip.mrs"
     "private-ip.mrs"
 )
 
